@@ -12,7 +12,7 @@ export default function HorizontalRow({ type, title, items, loading, error }) {
   return (
     <div className="px-6 pb-5 rounded-lg">
       <div className="py-4 px-2 rounded cursor-pointer hover:bg-gray-900 transition duration-500">
-        <h2 className="text-3xl font-bold">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
           {title}
           <span className="animate-pulse"></span>
         </h2>

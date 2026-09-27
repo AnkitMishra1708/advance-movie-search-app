@@ -24,7 +24,20 @@ function FavouriteList() {
   const [openModal, setOpenModal] = useState(false);
 
   useEffect(() => {
+    async function fetchCollections() {
+      try {
+        setLoading(true);
+        const res = await getMyCollections();
+        setCollections(res?.data?.data);
+      } catch (err) {
+        console.error(err);
+        setLoading(true);
+      } finally {
+        setLoading(false);
+      }
+    }
     async function fetchFavourites() {
+      setLoading(true);
       const response = await FetchCurrentUser();
       const favourites = response?.favouriteList;
 
@@ -39,17 +52,6 @@ function FavouriteList() {
       setMovieFavs(await Promise.all(moviePromises));
       setTvFavs(await Promise.all(tvPromises));
       setLoading(false);
-    }
-
-    async function fetchCollections() {
-      try {
-        const res = await getMyCollections();
-        setCollections(res?.data?.data);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
     }
 
     fetchFavourites();
@@ -69,7 +71,7 @@ function FavouriteList() {
     const ok = window.confirm("Are you sure ?");
     if (!ok) return;
     try {
-      const res = await deleteCollection(id);
+      await deleteCollection(id);
       setCollections((prev) => prev.filter((col) => col._id !== id));
     } catch (err) {
       console.error(err);
@@ -82,9 +84,7 @@ function FavouriteList() {
 
       <div className="min-h-screen px-10 pb-15 py-8 bg-black text-white">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold">
-            In My Heart 💗
-          </h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">In My Heart 💗</h1>
 
           <button
             onClick={() => setOpenModal(true)}
@@ -96,7 +96,7 @@ function FavouriteList() {
 
         {loading ? (
           <p>Loading...</p>
-        ) : collections.length === 0 ? (
+        ) : collections?.length === 0 ? (
           <p className="text-gray-400">
             No collections yet. Create your first one 🎬
           </p>
@@ -132,7 +132,11 @@ function FavouriteList() {
           </div>
         )}
 
-        {!loading ? (
+        {loading ? (
+          <p className="text-4xl flex justify-center items-center">
+            Loading...
+          </p>
+        ) : (
           <>
             <Section title="Movies">
               {movieFavs.map((movie) => (
@@ -158,10 +162,6 @@ function FavouriteList() {
               </Section>
             </div>
           </>
-        ) : (
-          <p className="text-4xl flex justify-center items-center">
-            Loading...
-          </p>
         )}
 
         <CreateCollectionModal

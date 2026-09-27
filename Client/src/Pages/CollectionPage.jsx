@@ -17,7 +17,7 @@ const CollectionPage = () => {
     }
 
     fetchCollection();
-  }, []);
+  }, [collectionId]);
 
   return (
     <>
@@ -31,7 +31,7 @@ const CollectionPage = () => {
             <p className="text-gray-400">No movies in this collection</p>
           </>
         ) : (
-          <div className="flex flex-wrap gap-12">
+          <div className="flex flex-wrap gap-20 ml-4 justify-center ">
             {collection?.items?.map((item, i) => (
               <MoviePoster key={i} item={item} />
             ))}

@@ -152,20 +152,22 @@ const Detailed = () => {
 
               <div className="absolute inset-0 bg-linear-to-r from-black via-black/70 to-transparent" />
 
-              <div className="absolute bottom-20 left-10 max-w-3xl space-y-5">
-                <h1 className="text-5xl font-extrabold">
+              <div className="absolute bottom-5 left-4 right-4 sm:bottom-20 sm:left-10 sm:max-w-3xl space-y-5">
+                <h1 className="text-3xl sm:text-5xl font-extrabold line-clamp-2 sm:line-clamp-none">
                   {movies.title || movies.name}
                 </h1>
 
-                <p className="text-gray-300 line-clamp-3">{movies.overview}</p>
+                <p className="text-gray-300 text-sm sm:text-base line-clamp-3">
+                  {movies.overview}
+                </p>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                   {mainTrailer && (
                     <a
                       href={`https://www.youtube.com/watch?v=${mainTrailer.key}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-white text-black px-6 py-3 rounded-lg font-semibold cursor-pointer hover:bg-gray-300 transition inline-block"
+                      className="bg-white text-black px-6 py-3 rounded-lg font-semibold cursor-pointer hover:bg-gray-300 transition inline-block text-center w-full sm:w-auto"
                     >
                       Play Trailer
                     </a>
@@ -192,18 +194,20 @@ const Detailed = () => {
                     />
                   )}
 
-                  <img
-                    className="h-9 cursor-pointer"
-                    src={isSaved ? savedBtn : unsavedBtn}
-                    alt="save"
-                    onClick={() => {
-                      const isAlreadySaved = collection?.some((col) =>
-                        col.items?.some((item) => item.mediaId == id)
-                      );
-                      setIsSaved(isAlreadySaved);
-                      setOpenCollectionModal(true);
-                    }}
-                  />
+                  <div className="flex justify-start sm:block">
+                    <img
+                      className="h-9 cursor-pointer"
+                      src={isSaved ? savedBtn : unsavedBtn}
+                      alt="save"
+                      onClick={() => {
+                        const isAlreadySaved = collection?.some((col) =>
+                          col.items?.some((item) => item.mediaId == id)
+                        );
+                        setIsSaved(isAlreadySaved);
+                        setOpenCollectionModal(true);
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
             </div>

@@ -43,7 +43,7 @@ const SearchPage = () => {
     <div className="min-h-screen pb-10 bg-[black] text-white">
       <Navbar />
 
-      <p className="px-8 text-gray-300 text-4xl my-9 space-y-14">
+      <p className="px-8 text-gray-300 text-2xl my-9 sm:text-2xl space-y-14">
         Sorted by: "{query}"
       </p>
 
