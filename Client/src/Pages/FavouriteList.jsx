@@ -10,7 +10,6 @@ import {
   createCollectionApi,
   deleteCollection,
   getMyCollections,
-  removeFromCollection,
 } from "../Helper/CollectionApi.jsx";
 import CreateCollectionModal from "../Components/CreateCollectionModal.jsx";
 import MovieChatBot from "../Components/MovieChatBot.jsx";
@@ -29,6 +28,7 @@ function FavouriteList() {
         setLoading(true);
         const res = await getMyCollections();
         setCollections(res?.data?.data);
+        console.log(res?.data?.data[0]);
       } catch (err) {
         console.error(err);
         setLoading(true);
@@ -110,7 +110,7 @@ function FavouriteList() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="text-lg sm:text-xl font-semibold wrap-break-word">
-                    {col?.name}
+                    {col?.name} {`(${col.items.length})`}
                   </h2>
 
                   <span

@@ -24,7 +24,7 @@ const CollectionPage = () => {
       <Navbar />
       <div className="min-h-screen px-10 pb-15 py-5 bg-black text-white">
         <div className="flex justify-center">
-          <h1 className="text-4xl font-bold mb-10">{collection?.name}</h1>
+          <h1 className="text-4xl font-bold mb-10">{collection?.name} {`(${collection?.items?.length})`}</h1>
         </div>
         {collection?.items?.length === 0 ? (
           <>
