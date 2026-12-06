@@ -46,7 +46,6 @@ const Detailed = () => {
   useEffect(() => {
     const fetchUser = async () => {
       const data = await FetchCurrentUser();
-      console.log("User data:", data);
       setUser(data);
       if (data) {
         setIsWatched(data?.markAsWatched?.some((item) => item.mediaId == id));

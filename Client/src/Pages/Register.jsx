@@ -26,7 +26,6 @@ export default function Register() {
 
       if (res) {
         toast.success(res.message);
-        console.log("Register response:", res.message);
         setTimeout(() => {
           navigate("/");
         }, 1000);
@@ -34,7 +33,6 @@ export default function Register() {
     } catch (err) {
       const message = err.response.data.message;
       toast.error(message);
-      console.log("Register Error:", message);
     }
   };
 

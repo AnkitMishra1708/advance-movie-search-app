@@ -9,7 +9,6 @@ const ProfilePage = () => {
     async function currentUser() {
       try {
         const userdata = await FetchCurrentUser();
-        console.log("userdata", userdata);
         setUser(userdata);
       } catch (err) {
         console.error("Error fetching current user:", err);

@@ -33,6 +33,7 @@ export default function HorizontalRow({ type, title, items, loading, error }) {
                 <img
                   src={imgBaseUrl + movie.poster_path}
                   alt={movie.title}
+                  loading="lazy"
                   className="w-full h-[380px] object-cover 
                        transition-transform duration-300 
                        hover:scale-110"

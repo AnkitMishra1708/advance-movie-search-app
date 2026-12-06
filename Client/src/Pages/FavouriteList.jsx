@@ -28,7 +28,6 @@ function FavouriteList() {
         setLoading(true);
         const res = await getMyCollections();
         setCollections(res?.data?.data);
-        console.log(res?.data?.data[0]);
       } catch (err) {
         console.error(err);
         setLoading(true);
@@ -138,28 +137,36 @@ function FavouriteList() {
           </p>
         ) : (
           <>
-            <Section title="Movies">
-              {movieFavs.map((movie) => (
-                <div
-                  key={movie.id}
-                  onClick={() => navigate(`/detailed/movie/${movie.id}`)}
-                >
-                  <Card title={movie.title} image={movie.poster_path} />
-                </div>
-              ))}
-            </Section>
-
-            <div className="mt-10">
-              <Section title="Series">
-                {tvFavs.map((show) => (
+            {movieFavs?.length === 0 ? (
+              <></>
+            ) : (
+              <Section title="Movies">
+                {movieFavs.map((movie) => (
                   <div
-                    key={show.id}
-                    onClick={() => navigate(`/detailed/tv/${show.id}`)}
+                    key={movie.id}
+                    onClick={() => navigate(`/detailed/movie/${movie.id}`)}
                   >
-                    <Card title={show.name} image={show.poster_path} />
+                    <Card title={movie.title} image={movie.poster_path} />
                   </div>
                 ))}
               </Section>
+            )}
+
+            <div className="mt-10">
+              {movieFavs?.length === 0 ? (
+                <></>
+              ) : (
+                <Section title="Series">
+                  {tvFavs.map((show) => (
+                    <div
+                      key={show.id}
+                      onClick={() => navigate(`/detailed/tv/${show.id}`)}
+                    >
+                      <Card title={show.name} image={show.poster_path} />
+                    </div>
+                  ))}
+                </Section>
+              )}
             </div>
           </>
         )}

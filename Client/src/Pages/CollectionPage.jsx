@@ -6,7 +6,7 @@ import MoviePoster from "../Components/MoviePoster.jsx";
 
 const CollectionPage = () => {
   const { collectionId } = useParams();
-  const [collection, setCollection] = useState(null);
+  const [collection, setCollection] = useState(0);
 
   useEffect(() => {
     async function fetchCollection() {
@@ -24,7 +24,7 @@ const CollectionPage = () => {
       <Navbar />
       <div className="min-h-screen px-10 pb-15 py-5 bg-black text-white">
         <div className="flex justify-center">
-          <h1 className="text-4xl font-bold mb-10">{collection?.name} {`(${collection?.items?.length})`}</h1>
+          <h1 className="text-4xl font-bold mb-10">{collection?.name} {`(${collection?.items?.length || 0})`}</h1>
         </div>
         {collection?.items?.length === 0 ? (
           <>

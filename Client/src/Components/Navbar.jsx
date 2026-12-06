@@ -74,12 +74,12 @@ const Navbar = () => {
       <div className="bg-black sticky top-0 z-50">
         <nav className="w-full text-white bg-black/70 backdrop-blur-md border-b border-zinc-800 shadow-xl px-4 md:px-6 py-4">
           <div className="flex justify-between items-center">
-            <h1
-              onClick={handleRefresh}
+            <NavLink
+              to="/"
               className="text-xl md:text-2xl font-bold cursor-pointer text-green-400 hover:text-green-300 transition"
             >
               PotatoFilms
-            </h1>
+            </NavLink>
 
             <div className="hidden md:flex flex-1 justify-center px-12">
               <div className="w-full max-w-md">

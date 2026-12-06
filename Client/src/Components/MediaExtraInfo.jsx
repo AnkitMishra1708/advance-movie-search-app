@@ -1,7 +1,7 @@
 import React from "react";
 import Card from "./Card";
 
-const imgBaseUrl = "https://image.tmdb.org/t/p/original";
+const imgBaseUrl = "https://image.tmdb.org/t/p/w500";
 
 function MediaExtraInfo({ media, cast, flatrate, rent, buy, ads, type }) {
   if (!media) return null;
@@ -101,8 +101,7 @@ const CastItem = ({ cast }) => (
           <div key={i} className="shrink-0 mt-3">
             <Card title={cast.name} image={cast.profile_path} isCircle />
             <center>
-              <p className="mt-5 text-lg font-semibold">{cast.name}</p>
-              <p className="mt-1 text-sm text-gray-300 font-semibold">
+              <p className="mt-10 text-sm text-gray-300 font-semibold">
                 {cast.job || cast.character}
               </p>
             </center>
